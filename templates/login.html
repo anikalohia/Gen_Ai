@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - MCQ Test Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        /* Page-specific styles */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-lg);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .logo-icon {
+            font-size: 4rem;
+            margin-bottom: var(--spacing-md);
+            display: inline-block;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .auth-title {
+            font-size: var(--font-size-3xl);
+            font-weight: 800;
+            text-align: center;
+            background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary-light), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: var(--color-gray-400);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: var(--font-size-lg);
+            color: var(--color-gray-500);
+            transition: color var(--transition-base);
+        }
+
+        .input-group input:focus~.input-icon {
+            color: var(--color-primary);
+        }
+
+        .input-with-icon {
+            padding-left: 3rem;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: var(--spacing-xl) 0;
+            color: var(--color-gray-500);
+            font-size: var(--font-size-sm);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .divider span {
+            padding: 0 var(--spacing-md);
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: var(--spacing-lg);
+            color: var(--color-gray-400);
+            font-size: var(--font-size-sm);
+        }
+
+        .auth-link a {
+            color: var(--color-primary-light);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .auth-link a:hover {
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="animated-bg"></div>
+
+    <div class="auth-container">
+        <div class="auth-card card">
+            <div class="logo-container">
+                <div class="logo-icon">📚</div>
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Sign in to continue to your account</p>
+            </div>
+
+            <form method="POST" action="/login">
+                <div class="input-group">
+                    <input type="text" name="username" class="form-input input-with-icon"
+                        placeholder="Enter your username" required autocomplete="username">
+                    <span class="input-icon">👤</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="email" name="email" class="form-input input-with-icon" placeholder="Enter your email"
+                        required autocomplete="email">
+                    <span class="input-icon">✉️</span>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" name="password" class="form-input input-with-icon"
+                        placeholder="Enter your password" required autocomplete="current-password">
+                    <span class="input-icon">🔒</span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="auth-link">
+                Don't have an account? <a href="/">Sign up</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

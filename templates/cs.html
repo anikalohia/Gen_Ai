@@ -1,0 +1,42 @@
+<div class="container p-4">
+        <div class="card p-4">
+            <h2 class="text-center mb-4">📘 MCQ Generator</h2>
+            <p class="text-center text-muted">Welcome, <strong>{{ name }}</strong></p>
+            <form method="POST" class="mb-4">
+                <div class="mb-3">
+                    <label for="topic" class="form-label">Enter Topic:</label>
+                    <input type="text" id="topic" name="topic" class="form-control" required placeholder="e.g., Health">
+                </div>
+                <div class="mb-3">
+                    <label for="questions" class="form-label">Number of Questions:</label>
+                    <input type="number" id="questions" name="questions" class="form-control" value="5" required>
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">Generate MCQs</button>
+                </div>
+            </form>
+ {% if mcqs %}
+<div>
+    <h4 class="mb-3">📝 Generated MCQs on: <span class="text-primary">{{ topic }}</span></h4>
+    <form id="quiz-form">
+        {% for mcq in mcqs %}
+            <div class="mb-4 p-3 border rounded bg-light">
+                <strong>Q{{ loop.index }}: {{ mcq.question }}</strong>
+                <div class="mt-2">
+                    {% for key, option in mcq.options.items() %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q{{ loop.parent.index }}" id="q{{ loop.parent.index }}{{ key }}" value="{{ key }}">
+                            <label class="form-check-label" for="q{{ loop.parent.index }}{{ key }}">
+                                {{ key }} {{ option }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+        <div class="d-grid">
+            <button type="button" class="btn btn-success" onclick="alert('Your answers have been saved for your practice!')">Submit Answers</button>
+        </div>
+    </form>
+</div>
+{% endif %}
